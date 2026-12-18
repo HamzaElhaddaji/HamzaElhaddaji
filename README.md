@@ -1,39 +1,33 @@
-[![Hamza Elhaddaji | Data Science and Big Data master's student. A sensor trace from engine 1 of the PHM08 dataset.](./phm08.svg)](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent)
+[![Hamza Elhaddaji | Data Science and Big Data master's student. A sample light curve from ExoSignal Observatory.](./exosignal.svg)](https://github.com/HamzaElhaddaji/exosignal-observatory)
 
 **Aspiring Data Scientist / ML Engineer**
 
-How many false alarms would you accept to catch one more engine failure? I used that trade-off to decide when my turbofan model should raise an alert.
+I’m a master’s student in Data Science and Big Data. I study how to recognize patterns in noisy data and how to build systems that process it as it arrives.
 
-My interests span applied AI, deep learning and data engineering. I’m also learning the software engineering and MLOps behind reproducible training runs and reliable APIs.
+I’m interested in applied AI, deep learning and data engineering. On the software side, I’m exploring backend APIs and MLOps.
 
 <details>
 <summary>What’s in the chart?</summary>
 
-The 223 dots come from sensor 11 on a simulated turbofan. Each reading is relative to its group’s mean, with groups defined by rounding the first operating setting to the nearest integer. The line shows an 11-cycle trailing average. Orange marks the final 30 cycles.
+The chart uses 2,200 brightness readings from an ExoSignal example. Each point shows the median of five consecutive readings. Orange highlights values below 0.995 to make the dips easier to see. That cutoff is just for the chart.
 
-[Training data](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent/blob/main/data/train.txt) · [Dataset notes](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent/blob/main/data/readme.txt)
+[Sample data](https://github.com/HamzaElhaddaji/exosignal-observatory/blob/main/examples/curves/professor_strong_transit_candidate.csv)
 
 </details>
 
 ## Selected projects
 
-### [AI Predictive Maintenance Agent](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent)
+### [ExoSignal Observatory](https://github.com/HamzaElhaddaji/exosignal-observatory)
 
-I trained a classifier to flag turbofans within 30 cycles of failure. On **44 held-out engines**, it reached **93.3% recall** and **56.3% precision** per cycle. I set the penalty for a missed warning at ten times the cost of a false alarm.
+Three neural networks rank Kepler light curves for follow-up. On the held-out test set, the ensemble flagged **280 of 360** planet examples and produced **100 false positives**. A FastAPI backend serves the models to a React interface.
 
-[Evaluation](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent#evaluation) · [Test metrics](https://github.com/HamzaElhaddaji/AI-Predictive-Maintenance-Agent/blob/main/models/maintenance.metrics.json)
+[Evaluation](https://github.com/HamzaElhaddaji/exosignal-observatory#final-t4-evaluation) · [Test metrics](https://github.com/HamzaElhaddaji/exosignal-observatory/blob/main/models/t4_optimized/metrics.json)
 
-### [MongoDB Vector Search vs Qdrant](https://github.com/HamzaElhaddaji/mongodb-qdrant-vector-search-rag)
+### [Kafka Flink Streaming Pipeline](https://github.com/Maaskk/kafka-flink-streaming-pipeline)
 
-I built the Qdrant side of a team experiment comparing two retrieval systems on the same documents and queries. My part covered indexing, filtered search and benchmark tests.
+Kafka receives live or simulated posts. One consumer archives raw messages in HDFS while a Flink job sends records to Elasticsearch for use in Kibana. The mock producer lets you run the pipeline locally without a Twitter API token.
 
-[Qdrant implementation](https://github.com/HamzaElhaddaji/mongodb-qdrant-vector-search-rag/tree/main/src/vector_rag/qdrant_track) · [My commit](https://github.com/HamzaElhaddaji/mongodb-qdrant-vector-search-rag/commit/7e58ecf54cfc72f8f8264e2f3f5bd839afcd2ab1)
-
-### [Social Ear](https://github.com/HamzaElhaddaji/social-ear)
-
-I built a tool for exploring customer feedback. It groups messages by topic with TF-IDF and K-means, then lets reviewers read the original posts and correct sentiment labels.
-
-[Research protocol](https://github.com/HamzaElhaddaji/social-ear/blob/main/docs/RESEARCH_PROTOCOL.md) · [Run the demo](https://github.com/HamzaElhaddaji/social-ear#quick-start)
+[Streaming job](https://github.com/Maaskk/kafka-flink-streaming-pipeline/blob/main/module2-kafka-flink-elasticsearch/flink-elasticsearch-pipeline/kafka_flink_elasticsearch_streaming.py) · [Run the demo](https://github.com/Maaskk/kafka-flink-streaming-pipeline/blob/main/docs/DEMO_GUIDE.md)
 
 ## Technical skills
 
